@@ -44,7 +44,7 @@ void setup() {
 }
 
 // checks whether the start button has been pressed
-bool check_start() {
+int check_start() {
   int button1 = analogRead(START_PIN);
   bool ret = NOT_STARTED;
   if (button1 < 600) {
@@ -72,14 +72,15 @@ int op_feed(){
   if (state == FEED_START){
     digitalWrite(FEEDER_PIN, LOW);
     // wait a second to move move the feeder to free the switch
-    delay(1000);
+    startTime = millis();  // record the time "now"
     ret = FEED_RUN;
-  } else{ 
-    if (button_feeder >600){
+  }
+  unsigned long elapsed = millis() - startTime;
+
+  if ((button_feeder >600) && (elapsed >= 1000)){ // 1000 ms = 1 seconds
       digitalWrite(FEEDER_PIN, HIGH);
       ret = TRANSPORT_START;
     }
-  }
   return ret;
 }
 

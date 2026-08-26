@@ -1,0 +1,120 @@
+# Conveyor and Feeder
+
+Controlling the converyor belt and the feeder is the first big step in our project. 
+
+The fucntionality of this implementation can be described as follows:
+ 1. Wait for pressing the START button
+ 1. Clean the conveyor belt by running it for 5 seconds
+ 1. Release a block from the feeder
+ 1. Transport the block over the conveyor belt
+ 1. Reset the program to wait for the next press of the START button
+
+In the following the Fischertechnik construction is documented. Then the wiring is documented and explained. Further the 3D printing of the parts is described. Finally, the code is referenced and the basic working is explained.
+
+## Fischertechnik construction
+
+The construction is based on parts we still had available, thus no special parts were bought. Further, we were more interested in the functionality than the appeal of the installation, thus bear with us ;-)
+
+### Conveyor belt
+
+The conveyor belt is a simple chain connected to a motor. We first had small tracks on it, but we were not managing to time control the motors sufficiently tight to always line up the parts and the tracks, thus we removed the tracks. They were not necessary for the transport functionality. In the photos you see already IR break beam sensors, which will be explained in the next phase of this project.
+
+![plant 1](photos/plant/conveyor/plant1.png)
+![plant 2](photos/plant/conveyor/plant2.png)
+![plant 3](photos/plant/conveyor/plant3.png)
+![plant 4](photos/plant/conveyor/plant4.png)
+![plant 5](photos/plant/conveyor/plant5.png)
+
+### Vertical feeder
+
+Coming up with the feeder was a real challenge as described in a [linkedin post](https://lnkd.in/p/e6x9qWsH).
+The solution is a vertical feeder, which an excenter wheel as a lever to push out the parts. 
+
+## Electronical wiring
+
+
+## 3D printing parts
+
+## Adruino code
+
+The relevant code is [converyorbelt_and_feeder.ino](adruino/conveyerbelt_and_feeder/conveyorbelt_and_feeder.ino) .
+
+The code is based on an event driven approach. Every loop run the state of the system is checked and dependent of the system state the action varies. That's why in the loop function is a big switch statement checking for the cuurrent state and dependening on the state call a function. 
+
+### Hardware / Pin Configuration
+
+| Define | Pin | Mode | Purpose |
+|---|---|---|---|
+| `CONVEYOR_PIN` | 11 (digital) | `OUTPUT` | Drives the conveyor motor (active-**LOW**) |
+| `FEEDER_PIN` | 12 (digital) | `OUTPUT` | Drives the feeder motor (active-**LOW**) |
+| `SENSORPIN1` | 4 (digital) | `INPUT` | Light barrier 1 (currently unused in logic) |
+| `SENSORPIN2` | 5 (digital) | `INPUT` | Light barrier 2 (currently unused in logic) |
+| `SENSORPIN3` | A5 (analog) | `INPUT_PULLUP` | Feeder position sensor/switch |
+| `START_PIN` | A4 (analog) | `INPUT_PULLUP` | Start button |
+
+**Notes:**
+- `CONVEYOR_PIN` and `FEEDER_PIN` are wired **active-LOW**: `LOW` = motor ON/running, `HIGH` = motor OFF. Both are set `HIGH` (off) at startup.
+- `SENSORPIN3` and `START_PIN` use internal pull-ups and are read with `analogRead()` even though they're logically digital switches — the code interprets the raw ADC value against a threshold (`600`) rather than using `digitalRead()`.
+
+### Logical flow
+
+Each function implements a certain functionality for a specific state. Each function checks sensors, controls motors and determines whether a state change is required and to which state to change. The diagram below displays the different state changes which are implemented in the code.
+
+```mermaid
+flowchart TD
+    start(("  ")) --> A
+    A[NOT_STARTED] -->|Wait for START button| B
+    B[START] -->|Empty belt| C
+    C[FEED_START] -->|After 1 seconds| D
+    D[FEED_RUN] -->|Wait for FEEDER_PIN is HIGH| E
+    E[TRANSPORT_START] -->|After 1 seconds| F
+    F[TRANSPORT_RUN] -->|After 5 seconds| A    
+```
+
+Here as a list the different states and their meaning.
+| State constant | Value | Meaning |
+|---|---|---|
+| `NOT_STARTED` | 0 | Idle, waiting for start button |
+| `START` | 1 | Start triggered, belt is being emptied |
+| `FEED_START` | 10 | Feeder motor is engaging |
+| `FEED_RUN` | 11 | Feeder running, waiting for sensor to clear |
+| `TRANSPORT1` | 20 | Conveyor running (phase 1 of transport) |
+| `TRANSPORT_START` | 21 | Conveyor transport just started, timer armed |
+| `DRILL` | 30 | *Defined but not implemented* |
+| `TRANSPORT2` | 40 | *Defined but not handled in `loop()`* |
+| `PRESS` | 50 | *Defined but not implemented* |
+| `TRANSPORT3` | 60 | *Defined but not handled in `loop()`* |
+
+### Function Reference
+
+#### `void setup()`
+Configures pin modes, starts serial communication at 9600 baud, and sets both the conveyor and feeder outputs `HIGH` (off), since they are active-LOW.
+
+#### `bool check_start()`
+Reads `START_PIN` via `analogRead()`. If the value is below `600` (button pressed, pulled low), returns `START` (`1`); otherwise returns `NOT_STARTED` (`0`).
+
+#### `void empty_belt()`
+Runs the conveyor for a fixed **5 seconds** (blocking `delay(5000)`) to clear the belt before the cycle starts, then turns it off.
+
+### `int op_feed()`
+Handles the feeder sequence using a **non-blocking timer**:
+- If `state == FEED_START`: engages the feeder (`FEEDER_PIN` → `LOW`), records `startTime = millis()`, and transitions to `FEED_RUN`.
+- On every call, computes `elapsed = millis() - startTime`.
+- Once **both** conditions are met — `SENSORPIN3` reading `> 600` **and** `elapsed >= 1000` ms — the feeder is turned off (`HIGH`) and the state moves to `TRANSPORT_START`.
+- Always prints the current sensor reading and state to Serial (unconditionally, not gated by `DEBUG`).
+
+**Avoiding a blocking-delay approach:** rather than pausing execution with `delay(1000)` while the feeder disengages from its home switch, this version arms a timestamp when entering `FEED_START` and keeps checking the elapsed time on every subsequent call while still in `FEED_RUN`. This means the feeder sensor is polled continuously during that first second (instead of being ignored during a blocking delay), but a state transition only becomes possible once both the sensor and time conditions are true. Note that `elapsed` is computed against the same `startTime` used later in `op_transport()`, so `startTime` is re-armed there once transport begins.
+
+#### `int op_transport()`
+Handles the conveyor transport timing:
+- On entry (`state == TRANSPORT_START`): starts the conveyor (`LOW`) and records `startTime = millis()`.
+- Every call: computes `elapsed = millis() - startTime`.
+- Once `elapsed >= 5000` ms: stops the conveyor (`HIGH`) and returns `NOT_STARTED`, ending the cycle.
+- Until then, returns `TRANSPORT1` to keep looping in the transport phase.
+
+#### `void loop()`
+A `switch` on `state` dispatches to the appropriate handler:
+- `NOT_STARTED` → `check_start()`
+- `START` → `empty_belt()`, then unconditionally moves to `FEED_START`
+- `FEED_START` / `FEED_RUN` → `op_feed()`
+- `TRANSPORT_START` / `TRANSPORT1` / `TRANSPORT2` / `TRANSPORT3` → `op_transport()` (though only `TRANSPORT_START`/`TRANSPORT1` are ever actually produced by the code)
