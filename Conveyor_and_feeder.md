@@ -50,7 +50,7 @@ The electronical wiring at the moment is a mess, because everything is setup on 
 
 I tried to capture the cabling plan in KiCad. The related files are in folder *cabeling/conveyor and feeder/*. I also created images of the cabeling which are in the same folder.
 
-The first diagram shows the basic setup of having a Adruino Uno, a feeder component and conveyor component. In each component ports are names, which are used in the corresponding detailed views. In the port name I added the Adruino pin if applicable.
+The first diagram shows the basic setup of having a Adruino Uno, a feeder component and conveyor component. In each component ports are names, which are used in the corresponding detailed views. In the port name I added the Adruino pin if applicable. In addition this diagram shows the start switch, which is connected to A4.
 
 ![cabeling overview](cabeling/conveyor_and_feeder/overview.png)
 
