@@ -11,7 +11,7 @@ The fucntionality of this implementation can be described as follows:
 
 In the following the Fischertechnik construction is documented. Then the wiring is documented and explained. Further the 3D printing of the parts is described. Finally, the code is referenced and the basic working is explained.
 
-The result can be seen in a video
+The result can be seen in a video. Clicke the image below to watch the video.
 
 [![Watch the video](photos/plant/feeder/youtube_still.png)](https://www.youtube.com/watch?v=86bPoy0CpNw)
 
