@@ -27,7 +27,7 @@ I’ll publish the code, documentation, 3D models, and images in a public GitHub
 
 Here the different versions described in the linkedin posts are described. Each version description explains in detail which artifatcs are required for this specific version.
 
-- [Conveyor and feeder](Conveyor_and_feeder.md)
+- Version 1: [Conveyor and feeder](Conveyor_and_feeder.md)
 
 
 # Organization of the Repo
@@ -43,13 +43,12 @@ The different folders contain different artifacts:
 
 # Additional Resources
 
-## Version 1
-### Used Hardware
+## Used Hardware
 - [IR breakbeam sensor](https://nl.aliexpress.com/item/1005011743122298.html?spm=a2g0o.order_list.order_list_main.5.44bd1802yM8uD3&gatewayAdapt=glo2nld)
 - ELEGOO 4 Channel DC 5V Relay Module with Opto Coupling for Arduino UNO R3
 
 
-### Light barrier:
+## Light barrier:
 
 - [blog post](https://learn.adafruit.com/ir-breakbeam-sensors/arduino) to setup a basic light barrier with IR breakbeam sensors
 - [base 3D model](https://www.printables.com/model/865571-fischertechnik-statikstein-replacement#preview.file.SBiQk) with a fischertechnik connector used as a basis to house the IR beambreak sensor
