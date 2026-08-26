@@ -11,7 +11,9 @@ The fucntionality of this implementation can be described as follows:
 
 In the following the Fischertechnik construction is documented. Then the wiring is documented and explained. Further the 3D printing of the parts is described. Finally, the code is referenced and the basic working is explained.
 
-The result can be seen in a video [![Watch the video](photos/plant/feeder/youtube_still.png)](https://www.youtube.com/watch?v=86bPoy0CpNw)
+The result can be seen in a video
+
+[![Watch the video](photos/plant/feeder/youtube_still.png)](https://www.youtube.com/watch?v=86bPoy0CpNw)
 
 ## Fischertechnik construction
 
@@ -44,6 +46,29 @@ The solution is a vertical feeder, which an excenter wheel as a lever to push ou
 
 ## Electronical wiring
 
+The electronical wiring at the moment is a mess, because everything is setup on a breadboard. In addition I am using a power supply from Fischertechnik (FT) and a Fischertechnik breadboard. To link the FT cables and the breadboard connectors, we added the connectors to the FT connectors like adding a second cable. This way we were able to connect a FT switch via a FT breadboard to the breadboard and then to the Adruino.
+
+I tried to capture the cabling plan in KiCad. The related files are in folder *cabeling/conveyor and feeder/*. I also created images of the cabeling which are in the same folder.
+
+The first diagram shows the basic setup of having a Adruino Uno, a feeder component and conveyor component. In each component ports are names, which are used in the corresponding detailed views. In the port name I added the Adruino pin if applicable.
+
+![cabeling overview](cabeling/conveyor_and_feeder/overview.png)
+
+Thus the feeder switch is connected to A5, while the motor is controlled by D12. For the conveyor the motor is controlled by D11 and the two IR breakbeam sensors are for a later state, and not discussed nor used yet, so feel free to leave them out for now.
+
+The resulting cabling on the feeder is depicted below.
+
+![feeder details](cabeling/conveyor_and_feeder/feeder_details.png)
+
+And here the cabeling for the conveyor. 
+
+![convecor details](cabeling/conveyor_and_feeder/conveyor_details.png)
+
+It is important to separate the power supply for the control and the power supply for the motors. Motors are controlled via relays. Switches use the control power supply.
+
+Be aware that the relay depicted in the two detailed diagrams are actually the same physical relay. As a relay I am using an **ELEGOO 4 Channel DC 5V Relay Module with Opto Coupling for Arduino UNO R3**. There is no corresponding component in KiCad, thus I used a comparable symbol.
+
+![Relay](/images/relay.jpg)
 
 ## 3D printing parts
 
