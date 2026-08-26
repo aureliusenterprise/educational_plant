@@ -11,6 +11,8 @@ The fucntionality of this implementation can be described as follows:
 
 In the following the Fischertechnik construction is documented. Then the wiring is documented and explained. Further the 3D printing of the parts is described. Finally, the code is referenced and the basic working is explained.
 
+The result can be seen in a video [![Watch the video](photos/plant/feeder/youtube_still.png)](https://www.youtube.com/watch?v=86bPoy0CpNw)
+
 ## Fischertechnik construction
 
 The construction is based on parts we still had available, thus no special parts were bought. Further, we were more interested in the functionality than the appeal of the installation, thus bear with us ;-)
@@ -30,10 +32,27 @@ The conveyor belt is a simple chain connected to a motor. We first had small tra
 Coming up with the feeder was a real challenge as described in a [linkedin post](https://lnkd.in/p/e6x9qWsH).
 The solution is a vertical feeder, which an excenter wheel as a lever to push out the parts. 
 
+![feeder 1](photos/plant/feeder/feeder_1.png)
+![feeder 2](photos/plant/feeder/feeder_2.png)
+![feeder 3](photos/plant/feeder/feeder_3.png)
+![feeder 4](photos/plant/feeder/feeder_4.png)
+![feeder 5](photos/plant/feeder/feeder_5.png)
+![feeder 6](photos/plant/feeder/feeder_6.png)
+![feeder 7](photos/plant/feeder/feeder_7.png)
+![feeder 8](photos/plant/feeder/feeder_8.png)
+
+
 ## Electronical wiring
 
 
 ## 3D printing parts
+
+First we designed the parts to be a little bit higher than a gray building block, but the same length as such a buildign block. When building the feeder it turned out that the blocks representing our parts have to be a little bit smaller (ca 2mm) to make them move freely in the vertical feeder.
+
+![Bock and part](photos/plant/feeder/part_and_block.png)
+
+We are printing the parts in a Bamboo P1S with PAL in different colors. The model is available at [3d_models/part.stl](3d_models/part.stl) .
+
 
 ## Adruino code
 
