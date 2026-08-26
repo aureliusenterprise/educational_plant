@@ -27,7 +27,7 @@ I’ll publish the code, documentation, 3D models, and images in a public GitHub
 
 Here the different versions described in the linkedin posts are described. Each version description explains in detail which artifatcs are required for this specific version.
 
-- Version 1: [Conveyor and feeder](Conveyor_and_feeder.md)
+- Version 1: [Conveyor and feeder](docs/Conveyor_and_feeder.md)
 
 
 # Organization of the Repo
