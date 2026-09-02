@@ -1,0 +1,85 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "9e8bc37f-5d09-4738-9095-af65ceb84506")
+	(paper "A4")
+	(lib_symbols)
+	(hierarchical_label "vcc 3.5"
+		(shape input)
+		(at 41.91 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7b6785e1-405e-4f41-9b82-c98bc0de1987")
+	)
+	(hierarchical_label "SS"
+		(shape input)
+		(at 48.26 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "849c0afd-8c4b-4c5a-b368-4b3e6ddf1dc2")
+	)
+	(hierarchical_label "INT{slash}SQW"
+		(shape input)
+		(at 48.26 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ada25fdc-7051-4a31-94f8-899097515d15")
+	)
+	(hierarchical_label "MOSI"
+		(shape input)
+		(at 48.26 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ae1a6662-7ec8-4a6e-9689-bb71c9463927")
+	)
+	(hierarchical_label "MISO"
+		(shape input)
+		(at 48.26 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "af4e28b9-b158-4e87-b7c8-f0f0d3a273be")
+	)
+	(hierarchical_label "SCLK"
+		(shape input)
+		(at 48.26 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bb1869a1-2cd4-4cd8-b64c-9ae72d5601f2")
+	)
+	(hierarchical_label "GND"
+		(shape input)
+		(at 60.96 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d2db24d8-c7d9-44b2-aa53-000fddbc3ef6")
+	)
+)

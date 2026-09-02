@@ -67,3 +67,34 @@ The 3d model is available [here](3d_models/andon_final.stl). The 3d model is dep
 
 
 ## Adruino code
+
+### Used Pin mapping
+
+| Function | Pin(s) | Notes |
+|---|---|---|
+| Serial to Raspberry Pi	 | D0 (RX), D1 (TX)	| Hardware UART |
+| LED shift register (74HC595) | D4 (latch), D3 (clock), D2 (data) | |
+| Light barrier 1	         | D5	 | Digital input |
+| Light barrier 2	         | D6	 | Digital input |
+| Light barrier 3	         | D7	 | Digital input |
+| RFID  RST	                 | D8	 | |
+| Alarm switch 1	         | D9	 |  |
+| RFID SDA/SS	             | D10	 | Hardware SPI |
+| RFID MOSI	                 | D11	 | Hardware SPI |
+| RFID MISO	                 | D12	 | Hardware SPI |
+| RFID SCK	                 | D13	 | Hardware SPI |
+| Motor-related switch 1	 | A0	 | Digital-read on analog pin |
+| Motor-related switch 2	 | A1	 | Digital-read on analog pin |
+| Motor-related switch 3	 | A2	 | Digital-read on analog pin |
+| Start button	             | A3	 | Digital-read on analog pin |
+| Alarm switch 2	         | A4	 | Digital-read on analog pin |
+| Alarm switch 3	         | A5	 | Digital-read on analog pin |
+
+The LEDs and the motors are controlled via LED shift register. This will require 2 74HC595 chips.
+
+
+### RFID Module
+
+![RFID Module](images/rfid_module.png)
+
+RFID module requires a library. 
