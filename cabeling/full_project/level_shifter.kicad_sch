@@ -1,0 +1,106 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "85087fd1-f237-4aab-ba14-93e33fe80851")
+	(paper "A4")
+	(lib_symbols)
+	(text "Bought componentn 4 channel BI Directional Level Shifter "
+		(exclude_from_sim no)
+		(at 101.346 44.704 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "6eb102e7-61b3-43a4-8e28-d647cd8ac843")
+	)
+	(hierarchical_label "LV2"
+		(shape input)
+		(at 80.01 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "15c7c2f9-f786-4e92-be3d-1a9e9756dcf6")
+	)
+	(hierarchical_label "HV1"
+		(shape input)
+		(at 107.95 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "47a3ab62-a4cb-473a-bab4-194f01c96bf5")
+	)
+	(hierarchical_label "L+3.3V PI"
+		(shape input)
+		(at 80.01 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5db357b9-e2b6-4d31-aff9-e1c47c66f61d")
+	)
+	(hierarchical_label "GND PI"
+		(shape input)
+		(at 80.01 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9a0b1b42-2b5c-4a15-b9dc-95ae56668ba9")
+	)
+	(hierarchical_label "H+5V Adr"
+		(shape input)
+		(at 107.95 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b01781aa-2c4f-496b-bd97-2ded17886246")
+	)
+	(hierarchical_label "GND Adr"
+		(shape input)
+		(at 107.95 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c5692556-4977-4169-b2e5-20ea53863967")
+	)
+	(hierarchical_label "LV1"
+		(shape input)
+		(at 80.01 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d7f162ec-9cdd-4ca8-8de6-3453fb832981")
+	)
+	(hierarchical_label "HV2"
+		(shape input)
+		(at 107.95 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "df50231f-f1a4-4023-8442-7b184f6b03d1")
+	)
+)

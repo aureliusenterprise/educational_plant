@@ -62,6 +62,14 @@ The second attempt was successful. You can see the assmbled andon light below as
 The 3d model is available [here](3d_models/andon_final.stl). The 3d model is depicted below.
 ![3d model](photos/andon/3d_model.jpeg)
 
+The colors are having te following meaning:
+ - **green**: equipment operating/running
+ - **blue**: equipment waiting
+ - **red**: alarm on the equipment
+
+The final version with the right cabeling.
+![Final version](photos/andon/final_version.png)
+This allows easy cabeling to the breadboard.
 
 ## Electronical wiring
 
@@ -97,4 +105,4 @@ The LEDs and the motors are controlled via LED shift register. This will require
 
 ![RFID Module](images/rfid_module.png)
 
-RFID module requires a library. 
+RFID module requires a library. The library is available at *adruino/rfid.zip* .

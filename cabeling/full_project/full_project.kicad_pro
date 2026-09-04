@@ -694,7 +694,7 @@
         "uuid": "e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
       }
     ],
-    "used_designators": "M1-4,U1-6,D1-5,K1-16,SW1-4",
+    "used_designators": "M1-4,U1-7,D1-14,K1-16,SW1-4,R1-5,J5,Q1",
     "variants": []
   },
   "sheets": [
@@ -717,6 +717,10 @@
     [
       "efa6f433-3cd8-4e58-be4d-23d53dbc55a6",
       "RFID module"
+    ],
+    [
+      "0243965d-78c4-4c33-9c40-4f99cf33c242",
+      "Level shifter"
     ]
   ],
   "text_variables": {},
