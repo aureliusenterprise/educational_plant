@@ -2,7 +2,7 @@
 
 The core of this version is the introduction of the two stations for drilling and pressing. Introducing these stations requires more control of the position of a part on the conveyor belt. To accomplish that two IR breakbeam sensors are introduced and placed in the model.
 
-Further, we want to know the unique ID of the part so we can record the quality of the operations performed on the different stations for each part. We attach a RFID tag to each part and install an RFID reader available for Adruino underneath the conveyor belt.
+Further, we want to know the unique ID of the part so we can record the quality of the operations performed on the different stations for each part. We attach a RFID tag to each part and install an RFID reader available for Arduino underneath the conveyor belt.
 
 In the following the extended Fischertrwechnik (FT) construction will be documented, as well as the construction of the IR breakbeam sensors as well as the andon lights. Then the wiring is documented and explained. Further the 3D printing of the parts is described. Finally, the code is referenced and the basic working is explained.
 
@@ -74,7 +74,7 @@ This allows easy cabeling to the breadboard.
 ## Electronical wiring
 
 
-## Adruino code
+## Arduino code
 
 ### Used Pin mapping
 
@@ -105,4 +105,4 @@ The LEDs and the motors are controlled via LED shift register. This will require
 
 ![RFID Module](images/rfid_module.png)
 
-RFID module requires a library. The library is available at *adruino/rfid.zip* .
+RFID module requires a library. The library is available at *arduino/rfid.zip* .

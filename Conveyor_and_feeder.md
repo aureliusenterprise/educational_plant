@@ -46,11 +46,11 @@ The solution is a vertical feeder, which an excenter wheel as a lever to push ou
 
 ## Electronical wiring
 
-The electronical wiring at the moment is a mess, because everything is setup on a breadboard. In addition I am using a power supply from Fischertechnik (FT) and a Fischertechnik breadboard. To link the FT cables and the breadboard connectors, we added the connectors to the FT connectors like adding a second cable. This way we were able to connect a FT switch via a FT breadboard to the breadboard and then to the Adruino.
+The electronical wiring at the moment is a mess, because everything is setup on a breadboard. In addition I am using a power supply from Fischertechnik (FT) and a Fischertechnik breadboard. To link the FT cables and the breadboard connectors, we added the connectors to the FT connectors like adding a second cable. This way we were able to connect a FT switch via a FT breadboard to the breadboard and then to the Arduino.
 
 I tried to capture the cabling plan in KiCad. The related files are in folder *cabeling/conveyor and feeder/*. I also created images of the cabeling which are in the same folder.
 
-The first diagram shows the basic setup of having a Adruino Uno, a feeder component and conveyor component. In each component ports are names, which are used in the corresponding detailed views. In the port name I added the Adruino pin if applicable. In addition this diagram shows the start switch, which is connected to A4.
+The first diagram shows the basic setup of having a Arduino Uno, a feeder component and conveyor component. In each component ports are names, which are used in the corresponding detailed views. In the port name I added the Arduino pin if applicable. In addition this diagram shows the start switch, which is connected to A4.
 
 ![cabeling overview](cabeling/conveyor_and_feeder/overview.png)
 
@@ -79,9 +79,9 @@ First we designed the parts to be a little bit higher than a gray building block
 We are printing the parts in a Bamboo P1S with PAL in different colors. The model is available at [3d_models/part.stl](3d_models/part.stl) .
 
 
-## Adruino code
+## Arduino code
 
-The relevant code is [converyorbelt_and_feeder.ino](adruino/conveyerbelt_and_feeder/conveyorbelt_and_feeder.ino) .
+The relevant code is [converyorbelt_and_feeder.ino](arduino/conveyerbelt_and_feeder/conveyorbelt_and_feeder.ino) .
 
 The code is based on an event driven approach. Every loop run the state of the system is checked and dependent of the system state the action varies. That's why in the loop function is a big switch statement checking for the cuurrent state and dependening on the state call a function. 
 

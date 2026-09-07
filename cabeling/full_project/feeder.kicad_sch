@@ -815,7 +815,7 @@
 		)
 		(uuid "cf87bc6b-d041-4c0c-95ed-f044b5276f3a")
 	)
-	(text "Adruino pins"
+	(text "Arduino pins"
 		(exclude_from_sim no)
 		(at 31.242 31.242 0)
 		(effects

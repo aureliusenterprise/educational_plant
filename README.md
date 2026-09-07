@@ -1,7 +1,7 @@
 ![Educational plant with feeder, drill and stamp station](images/factory_cartoon_1400x675@2x.png)
 
 # Educational Plant
-This repo contains all material required for the construction of a Fischer Technik educational plant. It is based on a construction of a plants, an adruino for the control as well as several sensors and components. The model also requires to 3D print some parts to complete the build up.
+This repo contains all material required for the construction of a Fischer Technik educational plant. It is based on a construction of a plants, an arduino for the control as well as several sensors and components. The model also requires to 3D print some parts to complete the build up.
 
 ## Motivation
 Summer break means time for a fun project with my 14-year-old son! 🚀
@@ -33,7 +33,7 @@ Here the different versions described in the linkedin posts are described. Each 
 # Organization of the Repo
 The different folders contain different artifacts:
 - 3d_models: contains the STL files, which you can use to print the parts on your 3D printer. We were using a Bamboo P1S.
-- adruino: different versions of the adruino code. In this readme file and in the linkedin posts the versions are referenced.
+- arduino: different versions of the arduino code. In this readme file and in the linkedin posts the versions are referenced.
 - images: images used in the readme and the linkedin posts.
 - photos: photos in a reduced resolution to be suitable for the documentation.
 
